@@ -2,7 +2,7 @@
 export const home = "https://thepathintegral.org/";
 
 export const menu = [
-  { id: "ai", label: "AI", href: "https://thepathintegral.org/ai/" }, // https://ai.thepathintegral.org/ once that site is live
+  { id: "ai", label: "AI", href: "https://ai.thepathintegral.org/" },
   { id: "intuition", label: "Intuition", href: "https://intuition.thepathintegral.org/" },
   { id: "essays", label: "Essays", href: "/" },
   { id: "projects", label: "Projects", href: "https://projects.thepathintegral.org/" },
