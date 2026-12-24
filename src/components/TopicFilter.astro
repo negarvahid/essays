@@ -1,0 +1,37 @@
+---
+/** The Topics menu item's panel. Ticking a topic opens the central Home, filtered by it. */
+import { topics } from "../data/topics";
+---
+<div id="topics" role="group" aria-label="Topics" hidden>
+  {topics.map((topic) => (
+    <div data-topic>
+      <label class="major"><input type="checkbox" data-major /> {topic.name}</label>
+      <div class="subtopics">
+        {topic.subtopics.map((sub) => (
+          <label><input type="checkbox" name="topic" value={sub.id} /> {sub.label}</label>
+        ))}
+      </div>
+    </div>
+  ))}
+</div>
+
+<script>
+  import { home } from "../data/menu";
+
+  const toggle = document.querySelector<HTMLButtonElement>("#topics-toggle")!;
+  const panel = document.querySelector<HTMLElement>("#topics")!;
+  const boxes = [...panel.querySelectorAll<HTMLInputElement>("input")];
+  const untick = () => boxes.forEach((box) => (box.checked = false));
+
+  toggle.addEventListener("click", () => {
+    panel.hidden = !panel.hidden;
+    toggle.setAttribute("aria-expanded", String(!panel.hidden));
+  });
+  panel.addEventListener("change", (event) => {
+    const box = event.target as HTMLInputElement;
+    const picked = "major" in box.dataset ? [...box.closest("[data-topic]")!.querySelectorAll<HTMLInputElement>("[name=topic]")] : [box];
+    untick(); // so nothing stays ticked here after going back
+    location.assign(`${home}?topics=${picked.map(({ value }) => value).join(",")}`);
+  });
+  untick(); // the browser may restore ticks after going back
+</script>

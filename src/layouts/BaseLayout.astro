@@ -1,0 +1,50 @@
+---
+import "../styles/reset.css";
+import "../styles/shared.css";
+import TopicFilter from "../components/TopicFilter.astro";
+import { home, menu } from "../data/menu";
+
+const title = "Essays | The Path Integral";
+const description = "Independent essays.";
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;1,400&display=swap" />
+  <!-- Google Analytics, same property as the central site -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-K0FWVDWBMN"></script>
+  <script is:inline>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-K0FWVDWBMN');
+  </script>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <a href={home} class="wordmark">The Path Integral</a>
+      <nav aria-label="Main">
+        {menu.map((item) => (
+          <a href={item.href} aria-current={item.id === "essays" ? "page" : undefined}>{item.label}</a>
+        ))}
+        <button type="button" id="topics-toggle" aria-expanded="false" aria-controls="topics">
+          <span>Topics</span>
+          <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" fill="none"><path d="M2 4l4 4l4-4" stroke="currentColor" stroke-width="1.7" /></svg>
+        </button>
+      </nav>
+      <TopicFilter />
+    </header>
+    <main>
+      <slot />
+    </main>
+  </div>
+</body>
+</html>
